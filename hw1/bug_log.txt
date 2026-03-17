@@ -1,0 +1,33 @@
+
+=========================================
+[測試報告] MPU-6500 雙模式生存時間比較
+=========================================
+【Polling 模式】
+存活時間: 1546.60 秒 (約 25.78 分鐘)
+成功讀取: 30239 次
+Bug Log:
+Traceback (most recent call last):
+  File "/home/jetson/hw1/src/modetest.py", line 19, in stress_test_mode
+    sensor.read_physical_data()
+  File "/home/jetson/hw1/src/mpu6500.py", line 131, in read_physical_data
+    block = self.bus.read_i2c_block_data(MPU_ADDR, ACCEL_XOUT_H, 14)
+  File "/home/jetson/hw1/.venv/lib/python3.10/site-packages/smbus2/smbus2.py", line 628, in read_i2c_block_data
+    ioctl(self.fd, I2C_SMBUS, msg)
+OSError: [Errno 121] Remote I/O error
+
+-----------------------------------------
+【Interrupt 模式】
+存活時間: 1571.36 秒 (約 26.19 分鐘)
+成功讀取: 78023 次
+Bug Log:
+Traceback (most recent call last):
+  File "/home/jetson/hw1/src/modetest.py", line 19, in stress_test_mode
+    sensor.read_physical_data()
+  File "/home/jetson/hw1/src/mpu6500.py", line 131, in read_physical_data
+    block = self.bus.read_i2c_block_data(MPU_ADDR, ACCEL_XOUT_H, 14)
+  File "/home/jetson/hw1/.venv/lib/python3.10/site-packages/smbus2/smbus2.py", line 628, in read_i2c_block_data
+    ioctl(self.fd, I2C_SMBUS, msg)
+OSError: [Errno 121] Remote I/O error
+
+=========================================
+    
